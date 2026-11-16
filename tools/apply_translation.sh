@@ -7,7 +7,9 @@ set -eu
 NX="$1"; GAME="$2"; T="$3"
 D="$GAME/TrailsInTheSky1stChapter-data"; X="$GAME/01002C9022770000_build/extract"; HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 [ -d "$D/RomFS" ] || { echo "apply_translation: no data folder at $D" >&2; exit 1; }
-if command -v rsync > /dev/null 2>&1; then rsync -a "$T/" "$D/RomFS/"; else cp -R "$T/." "$D/RomFS/"; fi
+# A pack is other people's files: one that holds links is refused, so nothing can be written or read outside the data folder through it.
+if [ -n "$(find "$T" -type l -print 2> /dev/null | head -1)" ]; then echo "apply_translation: the translation holds symbolic links: refused" >&2; exit 1; fi
+if command -v rsync > /dev/null 2>&1; then rsync -a --no-links "$T/" "$D/RomFS/"; else cp -R -P "$T/." "$D/RomFS/"; fi
 I=asset_es/nx/image; n=0
 if [ -d "$T/$I" ] && command -v cc > /dev/null 2>&1; then
   BIN="$GAME/alpha_restore"; [ -x "$BIN" ] || cc -O2 -w -I "$NX/nxnative/dm/third_party/bcdec" -o "$BIN" "$HERE/alpha_restore.c"
