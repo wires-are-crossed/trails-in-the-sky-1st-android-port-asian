@@ -1,0 +1,16 @@
+# Game files, keys, drivers and translations never go into the repository
+put-game-files-here/*
+!put-game-files-here/README.txt
+drivers/*
+!drivers/README.md
+translation/*
+!translation/README.md
+# Everything setup.sh makes
+work/
+*.nsp
+*.nsz
+*.xci
+*.xcz
+*.keys
+*.apk
+.DS_Store
