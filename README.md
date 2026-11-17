@@ -62,6 +62,21 @@ Qualcomm driver only one street was run. Treat it as experimental and expect pro
 `./setup.sh check` shows what was found and what is missing without changing anything. More detail, and what to do
 when something goes wrong: [docs/INSTALL.md](docs/INSTALL.md).
 
+## DLC
+
+The game's DLC (costumes, item sets) works. Put your own DLC files, one NSP or NSZ for each DLC, into
+[`put-game-files-here/`](put-game-files-here/README.txt) beside the base game and the update, and run `./setup.sh`
+again. If the game is already installed this takes a few minutes: the app is built again with the DLC in it and only
+what changed is copied to the device. Your save is kept.
+
+In the game, open the camp menu, **Items**, and go to the **DLC** tab with L / R: each DLC is an item there, and using
+it hands out its costumes or items.
+
+- The DLC has to be for the same title as the game, `01002C9022770000` (its files carry IDs `01002C9022771xxx`). A
+  DLC of another region's release belongs to another title. `./setup.sh check` says how many game files it found.
+- Tested with 29 DLC files (the US set) on the AYN Odin 3 on 2026-11-17: all 29 were listed in the DLC tab. More in
+  [docs/INSTALL.md](docs/INSTALL.md#adding-dlc).
+
 ## In the game
 
 The button at the bottom left opens nx2android's pause menu. On the **Game** tab:

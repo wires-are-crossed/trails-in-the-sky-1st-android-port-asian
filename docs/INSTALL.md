@@ -28,6 +28,26 @@
    bundle, then updates the device. A few minutes.
 8. In the pause menu's Game tab set Resolution to High if your device can hold it, and restart the game.
 
+## Adding DLC
+
+1. Copy your DLC files into `put-game-files-here/`, beside the base game and the update: one NSP or NSZ for each DLC,
+   any file names. The 29 files tested were about 120 KB each.
+2. Run `./setup.sh check`. The "game files" line counts the base game, the update and every DLC file.
+3. Connect the device, close the game on it and run `./setup.sh`. The build has an `extract DLC` step, and
+   `work/nx2android/.gamedump/TrailsInTheSky1stChapter/TrailsInTheSky1stChapter-data/nx2a-data.json` lists the DLC
+   it took under `dlc`. On a device that already has the game, only the changed files are copied (seconds to a few
+   minutes), and the save stays.
+4. In the game: camp menu, **Items**, **DLC** tab. Use an item to receive what it holds.
+
+Notes:
+
+- The DLC has to be of title `01002C9022770000` (IDs `01002C9022771xxx`). A DLC of another region's release belongs
+  to another title; if a DLC does not show up, compare its title ID first (`porter inspect` prints each file's).
+- To remove DLC, take its files out of `put-game-files-here/` and delete `work/nx2android/.gamedump/` before running
+  `./setup.sh` again: the files of an earlier run stay linked in the work folder otherwise.
+- Tested on 2026-11-17 with 29 DLC files (the US set) on an AYN Odin 3, over an install that already had a save: all
+  29 appeared in the DLC tab and the save loaded as before. Not every costume was put on one by one.
+
 ## Other commands
 
 - `./setup.sh build`: everything but the install.

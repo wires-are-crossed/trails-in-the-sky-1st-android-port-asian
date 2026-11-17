@@ -52,7 +52,7 @@ check() {
   echo "Python 3.11+        : ${py:-MISSING, install Python 3.11 or newer}"
   echo "git                 : ${g:-MISSING}"
   echo "C compiler, cc      : ${c:-missing, only the translation step needs it}"
-  echo "game files          : $n found in put-game-files-here/, 2 expected: the base game and the update"
+  echo "game files          : $n found in put-game-files-here/: the base game and the update (2), plus one for each DLC you added"
   echo "prod.keys           : ${k:-MISSING, put it in put-game-files-here/}"
   echo "Vulkan driver       : ${d:-none in drivers/, the stock driver of the device will be used: NOT tested}"
   echo "translation         : ${t:-none, the game stays in English}"
