@@ -12,7 +12,7 @@ set -eu
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 NX_URL=https://github.com/G0zsilva/nx2android.git
-NX_COMMIT=cd1183fa21a00c38ed3b85dc76544c686497ef36   # branch feat/trails-in-the-sky-1st-chapter (pull requests 403 and 411 of shirai91/nx2android)
+NX_COMMIT=41cef5393f267bc8e8a910951b0c253fe2e8fb36   # branch feat/trails-in-the-sky-1st-chapter (pull requests 403, 415, 411 and 423 of shirai91/nx2android)
 TITLE=01002C9022770000
 APP=TrailsInTheSky1stChapter
 PACKAGE=org.nx2a.t01002c9022770000

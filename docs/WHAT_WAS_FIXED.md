@@ -40,6 +40,26 @@ whole crown was gone for about a third of a second at every switch.
 - **Detail distance row**: the visibility program above also decides at what distance an object switches to its simpler
   version. The row multiplies those distances.
 
+## 5. Objects blown out by the glow (2026-11-17)
+
+Trees, fences, walls, signs or a whole street turned white with a strong glow, on other objects after every change of
+area or of save, and came back to normal after a restart
+([issue 1](https://github.com/G0zsilva/trails-in-the-sky-1st-android-port/issues/1)).
+
+The game gives every material a number and keeps a table with each number's settings, the strength of its glow among
+them. To find a free number it tries one and, if that one is taken, goes on to the next. nx2android rewrites that piece
+of the game's code for Android, and its copy had one branch wrong: "this number is taken" went where "this number is now
+yours" goes. Two materials then shared one number, and an object was drawn with the other one's settings, glow included.
+The fix is one line in nx2android's rewriter (pull request
+[#423](https://github.com/shirai91/nx2android/pull/423)); it is not specific to this game.
+
+## 6. The 3D scene almost black on the stock Qualcomm driver (2026-11-16)
+
+With the device's own driver instead of Turnip the world was almost black and the menus were right. The game's automatic
+exposure reads back the brightness it kept from the frame before, as whole numbers out of a texture that holds decimal
+ones. Turnip handed over the bits as they are; Qualcomm's driver did not, and the exposure stayed far too low. The
+game's profile now asks nx2android for a view of that texture in the right kind. Only one street was run on that driver.
+
 ## What is still open
 
 - The fix for the visibility program is tied to the exact output of nx2android's shader translator. If the translator

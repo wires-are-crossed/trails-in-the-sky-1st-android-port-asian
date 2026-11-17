@@ -27,8 +27,8 @@ Tested on **one device: AYN Odin 3 (Snapdragon 8 Elite, Adreno 830, Android 15) 
 - The pause menu has two rows made for this game: **Resolution** (1280x720, the game's own 1600x900, 1920x1080) and
   **Detail distance** (1x, 1.5x, 2x: trees and small objects keep their detailed version from farther away).
 
-Not tested: any other device, the device's stock Qualcomm driver, Mali or other GPUs, the movies and the later chapters
-one by one. Treat it as experimental and expect problems elsewhere.
+Not tested: any other device, Mali or other GPUs, the movies and the later chapters one by one. On the device's stock
+Qualcomm driver only one street was run. Treat it as experimental and expect problems elsewhere.
 
 ## What you need
 
@@ -76,7 +76,8 @@ A controller works; the on-screen gamepad can be shown, moved or hidden from the
 
 All the code is nx2android's. The changes this game needed (the missing graphics calls, the fixes to the game's
 translated shaders, the two pause menu rows and the game's profile) were sent to nx2android as pull requests
-[#403](https://github.com/shirai91/nx2android/pull/403) and [#411](https://github.com/shirai91/nx2android/pull/411).
+[#403](https://github.com/shirai91/nx2android/pull/403), [#415](https://github.com/shirai91/nx2android/pull/415),
+[#411](https://github.com/shirai91/nx2android/pull/411) and [#423](https://github.com/shirai91/nx2android/pull/423).
 Until they are merged, `setup.sh` fetches the branch that holds them. What was wrong and how it was fixed, in plain
 words: [docs/WHAT_WAS_FIXED.md](docs/WHAT_WAS_FIXED.md).
 

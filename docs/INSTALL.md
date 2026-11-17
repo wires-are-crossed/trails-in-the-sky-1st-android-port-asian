@@ -33,7 +33,7 @@
 - `./setup.sh build`: everything but the install.
 - `./setup.sh install`: install what was built, for example on a second device.
 - `NX2A_DIR=/path/to/nx2android ./setup.sh`: use an nx2android checkout you already have (it must contain the changes
-  of pull requests 403 and 411).
+  of pull requests 403, 415, 411 and 423).
 - `SETUP_YES=1 ./setup.sh`: do not ask before downloading the tools.
 
 ## Where things are
