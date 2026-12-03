@@ -1,0 +1,12 @@
+# Trails in the Sky 1st Chapter (Asia: 01001E9023920000) on Android
+# Falcom's engine on SDK 21, NVN, update 1.0.6.1 (v393216); 6,600 shaders translated in single pass.
+status	experimental
+tested	v393216 Samsung Galaxy S25 (SM-S931N, Adreno 830); Turnip (libvulkan_freedreno.so)
+package	org.nx2a.t01001e9023920000
+orientation	landscape
+env	DM_VK_UBWC=7
+env	DM_MENU_RES=0.5:1.0:0.9
+env	DM_MENU_RES_LABELS=720p:900p:1080p
+env	DM_MENU_RATE=ceiling
+env	DM_DETAIL_DIST=1
+setting	fps=1

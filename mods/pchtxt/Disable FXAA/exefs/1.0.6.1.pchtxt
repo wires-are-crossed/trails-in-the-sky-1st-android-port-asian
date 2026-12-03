@@ -1,0 +1,14 @@
+@nsobid-6656BA1B5B8AC30AF10728F8B257A24C173D3083
+# Trails in the Sky 1st Chapter [01001E9023920000] v1.0.6.1 (Asia)
+
+@flag print_values
+@flag offset_shift 0x100
+
+// Disable FXAA (post_fxaa_opaque)
+
+@enabled
+0061DF56 00000000
+@stop
+
+Original USA patch by @KeatonTheBot (https://linktr.ee/keatonthebot)
+Asia 1.0.6.1 offset port for trails-in-the-sky-1st-android-port

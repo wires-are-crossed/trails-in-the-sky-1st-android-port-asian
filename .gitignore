@@ -5,12 +5,33 @@ drivers/*
 !drivers/README.md
 translation/*
 !translation/README.md
-# Everything setup.sh makes
+# Build outputs, bundles and temporary work files
 work/
+output/
+*_build/
 *.nsp
 *.nsz
 *.xci
 *.xcz
+*.nca
+*.tik
+*.cert
 *.keys
 *.apk
+*.ipa
+*.tar
+*-data/
+*.dmsv
+*.bin
+*.so
+*.zip
+*.url
+*.URL
+log*.txt
+__pycache__/
+*.pyc
 .DS_Store
+
+# Local LLM session context (never committed)
+.llm-context/
+AGENTS.md

@@ -1,0 +1,38 @@
+# Trails in the Sky 1st Chapter (Asia / CLE, 01001E9023920000), SDK 21, NVN; Falcom's engine.
+# Registered on v393216 (1.0.6.1); derived fallback works automatically for other updates.
+
+# ---- Identity ----
+title_id	01001E9023920000
+program_id	01001E9023920000
+
+# ---- App ----
+name	Trails in the Sky 1st Chapter (Asia)
+ipa	TrailsInTheSky1stChapterAsia.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v393216	1.0.6	main=6656ba1b5b8ac30af10728f8b257a24c	subsdk0=ca7f78a09c547c54beac3a33ed6bf364	sdk=7bba185a35ee9b4d0af66a4df910a823
+package	v393216
+shader_versions	v393216
+
+# ---- Files ----
+# every module main imports from
+modules	main subsdk0 sdk
+romfs_marker	asset/nx/shader
+zip_store	.bmp:.mp4:.otf:.png:.metallib
+
+# ---- Memory ----
+# same Falcom engine / SDK 21 memory layout as Global (01002C9022770000)
+mem_reserve	0x4A8000000
+mem_alias	0x400000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x1000000
+
+# ---- Shader split ----
+shader_groups	/asset/=asset /voice/=voice /se/=se /vfx/=vfx /scene/=scene /layout/=layout /bgm1/=bgm1 /bgm2/=bgm2 /bgm3/=bgm3 /system/=system /movie/=movie /asset_ko/=assetko /asset_zh/=assetzh /asset_tc/=assettc /asset_sc/=assetsc /asset_jp/=assetjp /script_ko/=scriptko /script_zh/=scriptzh /script_tc/=scripttc /script_sc/=scriptsc /table_ko/=tableko /table_zh/=tablezh /table_tc/=tabletc /table_sc/=tablesc
+shader_note	Trails in the Sky 1st Chapter (Asia) shaders
+
+# ---- Android shaders ----
+# the materials discard for their dithered fades before they sample their textures: as demotions, or a tree's crown is gone during every level-of-detail cross-fade (dm/android/tools/spv_post.py)
+android_discard	demote

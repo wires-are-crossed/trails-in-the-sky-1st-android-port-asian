@@ -1,78 +1,118 @@
 # Install, step by step
 
-## Before you start
+## Recommended: Desktop GUI + Zero-ADB (Windows / macOS / Linux)
 
-- **Computer**: macOS or Linux, Python 3.11 or newer, git, about 30 GB free. A C compiler (`cc`) only if you use a
-  translation.
-- **Device**: arm64 Android, about 14 GB free. Turn on *Developer options* and *USB debugging*, connect it by USB and
-  accept the "Allow USB debugging?" question on its screen.
-- **Your files**: the base game (`01002C9022770000`), update 1.0.7 (`01002C9022770800`, v393216) and `prod.keys`.
+### Before you start
 
-## Steps
+- **Computer**: Windows, macOS, or Linux, Python 3.11 or newer, git, about **25 GB free**.
+- **Device**: arm64 Android, about **9 GB free** (with RomFS `zstd`, default) or **14 GB free** (uncompressed). No USB
+  debugging or ADB required for the default Offline Bundle mode.
+- **Your files** (placed in `put-game-files-here/`, any file names work):
+  - **Asia (CLE)**: base game (`01001E9023920000`), update `1.0.6.1` (`01001E9023920800`, `v393216`), and `prod.keys`.
+  - **Global (GungHo)**: base game (`01002C9022770000`), update `1.0.7` (`01002C9022770800`, `v393216`), and `prod.keys`.
+  - Optional: DLC `.nsp` / `.nsz` files (same-region or cross-region US DLC on Asia with **Allow cross-region DLC**).
+- **Vulkan driver** (for Snapdragon / Adreno): download **Mesa Turnip v27.0.0-20261114-r4 (A8xx)** from
+  [The412Banner/Banners-Turnip](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261114-r4) and
+  place either the `.zip` or extracted `libvulkan_freedreno.so` into `drivers/` ([details](../drivers/README.md)).
 
-1. Copy the two game files and `prod.keys` into `put-game-files-here/`. Any file names work. If they are on the same
-   drive as this folder they are linked, not copied.
-2. Copy the Turnip driver's `libvulkan_freedreno.so` into `drivers/` ([which one](../drivers/README.md)).
-3. Optional: put a fan translation's folder into `translation/` ([details](../translation/README.md)).
-4. Run `./setup.sh check`. Every line should show something found, except the ones you chose to leave out.
-5. Run `./setup.sh`. In order, it:
-   - fetches nx2android at the tested commit into `work/nx2android` (about 320 MB);
-   - makes a private Python environment in `work/venv`;
-   - asks before letting nx2android download the Android NDK, the .NET SDK and adb (about 2 GB, kept in nx2android's
-     own tools folder in your user profile, not in this folder);
-   - extracts the game (about 10 GB), rewrites its program, translates its shaders, builds the app;
-   - applies the translation, if there is one;
-   - installs the app and copies its data to the device (about 14 GB the first time).
-6. Open the game on the device. Play for a minute in a 3D scene, close it.
-7. Run `./setup.sh` again. This time it takes the two shaders the app saved on the device and rebuilds only the shader
-   bundle, then updates the device. A few minutes.
-8. In the pause menu's Game tab set Resolution to High if your device can hold it, and restart the game.
+### Steps
+
+1. Copy your game files and `prod.keys` into `put-game-files-here/`.
+2. Copy your Turnip driver (`.so` or `.zip`) into `drivers/`.
+3. Launch the GUI:
+   - **Windows**: Double-click `launch.bat` (or run `python porter_gui.py`).
+   - **macOS / Linux**: Run `./launch.sh` (or `python3 porter_gui.py`).
+4. Click **Check Setup** once on a new machine. It clones `G0zsilva/nx2android@41cef539`, applies
+   `patches/nx2android.patch` and `profiles/01001E9023920000/`, creates the Python `.venv`, repairs missing Windows
+   NuGet `nuget.org` sources if needed, and downloads Android NDK / .NET SDK when required.
+5. Pick your **Game Language** (automatically filtered to the detected ROM: `ko` / `zh-Hant` / `zh-Hans` for Asia;
+   `en-US` / `fr` / `de` / `es` for Global) and review options:
+   - **Install Mode**: **Offline Bundle (`.apk` + `.tar`, Zero-ADB)** *(default)* or **Direct ADB Install**.
+   - **Compress RomFS with zstd**: ON by default (~8.7 GB instead of 14.3 GB).
+   - **Multithread Vulkan Replay**: ON by default (includes PR `#568` thermal fix).
+   - **Allow cross-region DLC**: ON by default (tested with 29 US DLCs on Asia).
+6. Click **Build Port**. All **6,600 / 6,600 shaders** translate in a **single pass** (no second pass or runtime shader
+   recapture needed). Output files appear in `output/`:
+   - Asia: `TrailsInTheSky1stChapterAsia.apk` + `TrailsInTheSky1stChapterAsia-data.tar`
+   - Global: `TrailsInTheSky1stChapter.apk` + `TrailsInTheSky1stChapter-data.tar`
+7. Copy both files from `output/` into your Android device's `Download/` folder.
+8. Tap the `.apk` on your phone to install it, then launch the app.
+9. On first launch, Android opens **All files access** — toggle it **ON** and reopen the app. Keep the screen on for
+   1–2 minutes while the app unpacks the `.tar` on a background thread, deletes the `.tar`, and launches the game.
+10. Open the in-game pause menu (**Game** & **Mods** tabs) to configure Resolution, Upscaling (`FSR 1` / `RCAS`),
+    Aspect ratio (`16:9` / `Full`), 16x AF, or built-in visual mods. Any boot-time change switches the bottom button to
+    **Apply & Restart**.
+
+### Where things are (GUI / Zero-ADB)
+
+- **On the computer**:
+  - Build outputs: `output/` (`.apk` and `-data.tar`).
+  - Intermediate build cache: `put-game-files-here/<title_id>_build/` (including `logs/`).
+  - Engine checkout: `../nx2android` or `work/nx2android`.
+- **On the device**:
+  - Asia: `Android/data/org.nx2a.t01001e9023920000/files/`
+  - Global: `Android/data/org.nx2a.t01002c9022770000/files/`
+  - Inside `files/`: `log.txt` (current run), `log.prev.txt` (previous run), `settings.txt` (pause menu choices),
+    `env.txt` (runtime switches), `runtime_mods.tsv` (built-in visual mods), and `saves/` (exported saves).
+
+---
 
 ## Adding DLC
 
-1. Copy your DLC files into `put-game-files-here/`, beside the base game and the update: one NSP or NSZ for each DLC,
-   any file names. The 29 files tested were about 120 KB each.
-2. Run `./setup.sh check`. The "game files" line counts the base game, the update and every DLC file.
-3. Connect the device, close the game on it and run `./setup.sh`. The build has an `extract DLC` step, and
-   `work/nx2android/.gamedump/TrailsInTheSky1stChapter/TrailsInTheSky1stChapter-data/nx2a-data.json` lists the DLC
-   it took under `dlc`. On a device that already has the game, only the changed files are copied (seconds to a few
-   minutes), and the save stays.
-4. In the game: camp menu, **Items**, **DLC** tab. Use an item to receive what it holds.
+1. Copy your DLC files (`.nsp` or `.nsz`, one file per DLC, any names) into `put-game-files-here/` beside the base game
+   and update.
+2. Rebuild with **Build Port** (keep **Allow cross-region DLC** checked if using US DLC `01002C9022771xxx` on Asia
+   `01001E9023920000`).
+3. Reinstall/update the data bundle on the device (your saves stay intact).
+4. In the game: open the camp menu, **Items**, **DLC** tab (`L` / `R`). Use each item to receive its costumes/items,
+   then equip costumes in **Costume**.
 
-Notes:
+Note: `nx2android`'s host (`dm/host/hle_misc.c`) currently caps owned DLC entries at `g_aoc[64]` (tested with 29 US DLC
+unlockers on both Asia and Global).
 
-- The DLC has to be of title `01002C9022770000` (IDs `01002C9022771xxx`). A DLC of another region's release belongs
-  to another title; if a DLC does not show up, compare its title ID first (`porter inspect` prints each file's).
-- To remove DLC, take its files out of `put-game-files-here/` and delete `work/nx2android/.gamedump/` before running
-  `./setup.sh` again: the files of an earlier run stay linked in the work folder otherwise.
-- Tested on 2026-11-17 with 29 DLC files (the US set) on an AYN Odin 3, over an install that already had a save: all
-  29 appeared in the DLC tab and the save loaded as before. Not every costume was put on one by one.
+---
 
-## Other commands
+## Legacy Global-Only CLI (`./setup.sh`, macOS / Linux + ADB)
 
-- `./setup.sh build`: everything but the install.
-- `./setup.sh install`: install what was built, for example on a second device.
-- `NX2A_DIR=/path/to/nx2android ./setup.sh`: use an nx2android checkout you already have (it must contain the changes
-  of pull requests 403, 415, 411 and 423).
-- `SETUP_YES=1 ./setup.sh`: do not ask before downloading the tools.
+The original upstream script `./setup.sh` is preserved intact for Global (`01002C9022770000`, v1.0.7) builds over USB
+ADB without `patches/nx2android.patch`:
 
-## Where things are
+- **Requirements**: macOS or Linux, Python 3.11+, git, ~30 GB free, USB debugging enabled on Android, extracted
+  `libvulkan_freedreno.so` in `drivers/`, optional fan translation folder in `translation/`
+  ([details](../translation/README.md)).
+- `./setup.sh check`: show what was found and what is missing without changing anything.
+- `./setup.sh`: fetch `G0zsilva/nx2android@41cef539` into `work/nx2android`, build, and push over ADB. *(Note: the
+  unpatched upstream script requires a Pass 2 `./setup.sh` run after playing 1 minute to capture 2 runtime shaders.)*
+- `./setup.sh build`: build without installing.
+- `./setup.sh install`: install a previous build (e.g., on a second device).
+- `NX2A_DIR=/path/to/nx2android ./setup.sh`: reuse an existing checkout.
+- `SETUP_YES=1 ./setup.sh`: skip tool download confirmation prompts.
 
-- On the computer: `work/nx2android/.gamedump/TrailsInTheSky1stChapter/` holds the extracted game, the build logs
-  (`01002C9022770000_build/logs/`), the APK and the data folder. Delete `work/` to free the space; your files in
-  `put-game-files-here/` are not touched.
-- On the device: `Android/data/org.nx2a.t01002c9022770000/files/`. `log.txt` is the current run's log, `log.prev.txt`
-  the previous one, `saves/` the game's saves, `settings.txt` the pause menu's choices.
+---
 
 ## When something goes wrong
 
 - **A black screen right after opening**: seen when the game is started while the device is asleep. Wake the device,
-  close the game and open it again.
-- **`[RED]` lines about a shader "not in the bundle"** in `log.txt` on the first run: expected. Do steps 6 and 7.
-- **`the profile's SPIR-V patch was not applied`** in the build output: the engine commit is not the tested one.
-  Without `NX2A_DIR`, delete `work/nx2android` and run again.
-- **Scenery missing or flickering, or tree crowns blinking out**: the build did not include the fixes (see the line
-  above), or the Vulkan driver lacks a feature. Check that the driver from `drivers/` was packed: `log.txt` has a
-  line starting with `[dm] [vk] driver:` that should say Turnip.
-- **Reporting a problem**: name the device, its Android version and the driver, and attach `log.txt` and
-  `log.prev.txt`. Never attach game files.
+  close the game, and open it again.
+- **Offline `.tar` bootstrap asks for permission or cannot find the `.tar`**: confirm both `<App>.apk` and
+  `<App>-data.tar` are in `/sdcard/Download/` (or `/sdcard/`), *All files access* is granted for the app, and the
+  package name inside the `.tar` matches the installed APK.
+- **`the profile's SPIR-V patch was not applied`** in the build output: the engine checkout or patch is out of sync.
+  Click **Check Setup** in the GUI (or delete `work/nx2android` and rerun).
+- **Scenery missing or flickering, or tree crowns blinking out**: verify the Turnip driver from `drivers/` was packed.
+  `log.txt` should contain `[dm] [vk] Vulkan driver libvulkan_freedreno.so through adrenotools`.
+- **Immediate startup crash on Samsung devices using Good Lock Game Booster+ (`libVkLayer_GPU_Control.so`)**: Adding
+  the app to Samsung **Game Booster+** injects Samsung's GPU Control Vulkan layer with **Multisample anti-aliasing
+  (MSAA)** set to **`4x`** by default (and removing the app from the Game category without resetting GPU settings can
+  leave that override active). To force 4x MSAA, `libVkLayer_GPU_Control.so` hooks `vkCreateFramebuffer`
+  (`overrideCreateFramebuffer`) and reads `pAttachments` without checking `VK_FRAMEBUFFER_CREATE_IMAGELESS_BIT`,
+  causing a null-pointer crash (`SIGSEGV`) on `nx2android`'s Vulkan 1.2 imageless framebuffers.
+  - **Fix (preserves your other games' Game Booster+ settings)**: Open **Game Booster+ → GPU Settings** for this app
+    and set **Multisample anti-aliasing (MSAA)** from `4x` to **`0x`** (no app data wipe or reboot required).
+  - **Tested scope**: A/B testing on Galaxy S25 confirmed **AP clock limitation** (CPU/GPU), **PreTransform**, and
+    **Texture Filter** (`Default`/`Performance`/`Quality`) did not trigger the crash, while forcing **MSAA `0x`**
+    avoided crashes through launch and the title screen (extended in-game gameplay under Game Booster+ has not yet
+    been fully verified). As an alternative engine-side workaround, adding `DM_VK_RP=0` to `env.txt` switches passes
+    to Vulkan Dynamic Rendering.
+- **Reporting a problem**: name the device, Android version, ROM region (`Asia 1.0.6.1` or `Global 1.0.7`), and Turnip
+  driver version, and attach `log.txt` and `log.prev.txt`. Never attach game files or keys.
