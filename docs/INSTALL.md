@@ -5,7 +5,7 @@
 ### 1. Before building — files YOU place on your PC
 
 ```text
-trails-in-the-sky-1st-android-port-asian/
+trails-in-the-sky-1st-android-port-asia/
 ├── launch.bat                     <-- Windows: double-click to start GUI
 ├── launch.sh                      <-- macOS / Linux: run to start GUI
 ├── put-game-files-here/           <-- Put YOUR dumped files here (any file names work)
