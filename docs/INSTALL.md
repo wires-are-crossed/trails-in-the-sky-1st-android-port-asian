@@ -1,5 +1,37 @@
 # Install, step by step
 
+## Folder layout at a glance
+
+### 1. Before building — files YOU place on your PC
+
+```text
+trails-in-the-sky-1st-android-port-asian/
+├── launch.bat                     <-- Windows: double-click to start GUI
+├── launch.sh                      <-- macOS / Linux: run to start GUI
+├── put-game-files-here/           <-- Put YOUR dumped files here (any file names work)
+│   ├── <base_game>.nsp/.xci       (Asia 01001E9023920000 v0  OR  Global 01002C9022770000 v0)
+│   ├── <update>.nsp/.xci          (Asia 1.0.6.1 v393216      OR  Global 1.0.7 v393216)
+│   ├── prod.keys                  (from your own Switch)
+│   └── <dlc>.nsp/.nsz             (optional: one file per DLC)
+└── drivers/                       <-- Snapdragon / Adreno only
+    └── turnip.zip (or libvulkan_freedreno.so)
+```
+
+### 2. After clicking "Build Port" — generated output → Android
+
+```text
+[PC] output/  (created automatically after "Build Port")
+├── TrailsInTheSky1stChapterAsia.apk        (Global: TrailsInTheSky1stChapter.apk)
+└── TrailsInTheSky1stChapterAsia-data.tar   (Global: TrailsInTheSky1stChapter-data.tar)
+        │
+        ▼  Copy both files to your phone
+[Android] Internal Storage/Download/
+├── TrailsInTheSky1stChapterAsia.apk        <-- Tap to install
+└── TrailsInTheSky1stChapterAsia-data.tar   <-- Auto-unpacked & deleted on first launch
+```
+
+---
+
 ## Recommended: Desktop GUI + Zero-ADB (Windows / macOS / Linux)
 
 ### Before you start
