@@ -57,11 +57,31 @@ Tested on **Snapdragon 8 Elite (Adreno 830)** devices with **Mesa Turnip v27.0.0
   - **Asia (CLE)**: base game `01001E9023920000` (v0) + update `1.0.6.1` `01001E9023920800` (`v393216`) + `prod.keys`
   - **Global (GungHo)**: base game `01002C9022770000` (v0) + update `1.0.7` `01002C9022770800` (`v393216`) + `prod.keys`
   - Optional: DLC `.nsp` / `.nsz` files
-- For Snapdragon / Adreno devices: a Mesa Turnip Vulkan driver (`.so` or `.zip`), tested with **Mesa Turnip v27.0.0-20261114-r4 (A8xx)** from [The412Banner/Banners-Turnip](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261114-r4) — place it in [`drivers/`](drivers/README.md).
+- For Snapdragon / Adreno devices: the **latest Mesa Turnip Vulkan driver** (`.so` or `.zip`) for your Adreno GPU family — place it in [`drivers/`](drivers/README.md) (for example, tested on Snapdragon 8 Elite / Adreno 830 with [Mesa Turnip v27.0.0-20261114-r4 (A8xx)](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261114-r4)).
 
 ---
 
 ## Install
+
+### Folder layout at a glance
+
+```text
+[1. Before building — files YOU place on your PC]
+trails-in-the-sky-1st-android-port-asia/
+├── launch.bat / launch.sh         <-- Start the desktop GUI
+├── put-game-files-here/           <-- Your base game, update (v393216), prod.keys (+ optional DLC)
+└── drivers/                       <-- Latest Mesa Turnip driver (.zip or libvulkan_freedreno.so)
+
+[2. After clicking "Build Port" — generated output → Android]
+[PC] output/
+├── TrailsInTheSky1stChapterAsia.apk        (Global: TrailsInTheSky1stChapter.apk)
+└── TrailsInTheSky1stChapterAsia-data.tar   (Global: TrailsInTheSky1stChapter-data.tar)
+        │
+        ▼  Copy both files to your phone
+[Android] Internal Storage/Download/
+├── TrailsInTheSky1stChapterAsia.apk        <-- Tap to install
+└── TrailsInTheSky1stChapterAsia-data.tar   <-- Auto-unpacked & deleted on first launch
+```
 
 ### Recommended — Desktop GUI + Zero-ADB (Windows / macOS / Linux)
 

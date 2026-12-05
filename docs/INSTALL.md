@@ -43,9 +43,10 @@ trails-in-the-sky-1st-android-port-asia/
   - **Asia (CLE)**: base game (`01001E9023920000`), update `1.0.6.1` (`01001E9023920800`, `v393216`), and `prod.keys`.
   - **Global (GungHo)**: base game (`01002C9022770000`), update `1.0.7` (`01002C9022770800`, `v393216`), and `prod.keys`.
   - Optional: DLC `.nsp` / `.nsz` files (same-region or cross-region US DLC on Asia with **Allow cross-region DLC**).
-- **Vulkan driver** (for Snapdragon / Adreno): download **Mesa Turnip v27.0.0-20261114-r4 (A8xx)** from
-  [The412Banner/Banners-Turnip](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261114-r4) and
-  place either the `.zip` or extracted `libvulkan_freedreno.so` into `drivers/` ([details](../drivers/README.md)).
+- **Vulkan driver** (for Snapdragon / Adreno): use the **latest Mesa Turnip driver** (`.zip` or extracted
+  `libvulkan_freedreno.so`) built for your Adreno GPU family and place it into `drivers/`
+  ([details](../drivers/README.md)). As a reference example, testing on Snapdragon 8 Elite / Adreno 830 used
+  [Mesa Turnip v27.0.0-20261114-r4 (A8xx)](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261114-r4).
 
 ### Steps
 

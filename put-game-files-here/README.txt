@@ -1,6 +1,14 @@
 Trails in the Sky 1st Chapter on Android - put your game files here
 ===================================================================
 
+Example folder layout (any file names work):
+
+  put-game-files-here/
+  ├── <base_game>.nsp/.xci       Asia 01001E9023920000 (v0)  OR  Global 01002C9022770000 (v0)
+  ├── <update>.nsp/.xci          Asia 1.0.6.1 (v393216)      OR  Global 1.0.7 (v393216)
+  ├── prod.keys                  Keys dumped from your own Nintendo Switch
+  └── <dlc>.nsp/.nsz             (Optional) One file per DLC
+
 Put these three things into this folder (any file names are fine):
 
   Asia (CLE):
